@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f4efe6;
+  --color-surface: #fdfbf7;
+  --color-line: #e5dccc;
+  --color-ink: #0f172a;
+  --color-ink-2: #4a5265;
+  --color-ink-3: #6b6f7c;
+  --color-navy: #0b1f4b;
+  --color-navy-2: #132c63;
+  --color-accent: #1f5fd6;
+  --color-accent-soft: #e9eefa;
+  --color-sky: #d7e3fb;
+  --color-gold: #b07f3f;
+  --color-stone: #e9dfcd;
+  --color-terra: #c4673f;
+  --color-terra-soft: #f6e2d6;
+  --color-olive: #5e7a37;
+  --color-olive-soft: #e5ebd3;
+  --color-sun: #d4952a;
+  --color-sun-soft: #f8eacb;
+  --color-online: #059669;
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 30px -14px rgb(15 23 42 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(15 23 42 / 0.05), 0 28px 50px -22px rgb(11 31 75 / 0.35);
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 88px;
+}
+body { overflow-x: clip; }
+
+/* Grain photographique très léger sur toute la page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.font-serif { font-variant-numeric: lining-nums; }
+::selection { background: var(--color-navy); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Flux de données entre deux blocs d'un schéma d'architecture */
+.flow-link { background: linear-gradient(var(--color-line), var(--color-line)); }
+.flow-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15), 0 0 10px rgb(37 99 235 / 0.6);
+  animation: flow-y 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (min-width: 640px) {
+  .flow-dot { top: 50%; left: 0; margin: -3px 0 0 -3px; animation-name: flow-x; }
+}
+@keyframes flow-y {
+  0% { top: 0; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes flow-x {
+  0% { left: 0; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Rideau d'ouverture : animations CSS pour jouer dès le premier affichage */
+@keyframes op-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes op-title { from { opacity: 0; letter-spacing: 0.5em; } to { opacity: 1; letter-spacing: 0.26em; } }
+@keyframes op-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.op-line { animation: op-line 0.9s var(--ease-mech) 0.15s both; }
+.op-title { animation: op-title 1s var(--ease-mech) both; }
+.op-rise { animation: op-rise 0.8s var(--ease-mech) both; }
+
+/* Halos colorés qui dérivent lentement */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+.drift { animation: drift 18s ease-in-out infinite; }

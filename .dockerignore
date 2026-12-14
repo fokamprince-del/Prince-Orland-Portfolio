@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.github
+images
+*.md
+Dockerfile
+.dockerignore
+.env*
+tsconfig.tsbuildinfo
