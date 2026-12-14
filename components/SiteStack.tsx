@@ -56,7 +56,7 @@ export default function SiteStack({ sites }: { sites: HostedSite[] }) {
       aria-roledescription="carrousel"
       aria-label="Sites conçus et hébergés en production"
       onKeyDown={onKeyDown}
-      className="select-none"
+      className="mx-auto max-w-xl select-none"
     >
       <div className="relative pt-14" onMouseEnter={() => setFanned(true)} onMouseLeave={() => setFanned(false)}>
         {/* Gabarit invisible qui donne sa hauteur à la pile */}
@@ -263,7 +263,7 @@ function SiteCard({
           <p className="truncate text-xs tracking-wide text-ink-3">{site.domain}</p>
           <h3 className="mt-0.5 font-serif text-2xl font-semibold leading-tight text-navy">{site.name}</h3>
           <p className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-ink-2">{site.description}</p>
-          <div className="mt-3 flex flex-nowrap gap-1.5 overflow-hidden">
+          <div className="mt-3 flex flex-nowrap gap-1.5 overflow-hidden [mask-image:linear-gradient(90deg,#000_80%,transparent)]">
             {site.stack.map((t) => (
               <Tag key={t}>{t}</Tag>
             ))}

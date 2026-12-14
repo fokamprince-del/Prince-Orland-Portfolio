@@ -35,7 +35,7 @@ export default function Contact() {
         />
 
         <Reveal>
-          <div className="grid overflow-hidden rounded-[32px] border border-line bg-surface shadow-[var(--shadow-card)] lg:grid-cols-[1fr_1.15fr]">
+          <div className="grid overflow-hidden rounded-[32px] border border-line bg-surface shadow-[var(--shadow-card)] grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
             <div className="relative flex flex-col justify-between gap-10 overflow-hidden bg-navy p-8 text-white sm:p-11">
               {/* Le centre de Montpellier en fond, fondu dans le bleu marine */}
               <ImageReveal className="absolute inset-0" parallax={6}>
@@ -48,7 +48,7 @@ export default function Contact() {
                   <StatusDot className="bg-emerald-300" /> {profile.availability}
                 </p>
                 <p className="mt-6 font-serif text-4xl font-semibold leading-tight">
-                  Un poste, une mission, <em className="italic text-sky">un projet ?</em>
+                  Un poste, une mission, <em className="italic text-sky">un projet&nbsp;?</em>
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-white/70">
                   Je recherche une alternance pour concevoir, déployer et maintenir des applications web et des APIs.
@@ -86,8 +86,9 @@ export default function Contact() {
                   </IconBox>
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] uppercase tracking-[0.22em] text-ink-3">Email</p>
-                    <a href={`mailto:${profile.email}`} className="block truncate text-base font-medium text-navy hover:text-accent">
-                      {profile.email}
+                    <a href={`mailto:${profile.email}`} className="block text-[15px] font-medium text-navy hover:text-accent sm:truncate sm:text-base">
+                      {profile.email.split("@")[0]}@<wbr />
+                      {profile.email.split("@")[1]}
                     </a>
                   </div>
                   <button
@@ -201,7 +202,7 @@ function ContactRow({
         <IconBox>{icon}</IconBox>
         <span className="min-w-0 flex-1">
           <span className="block text-[11px] uppercase tracking-[0.22em] text-ink-3">{label}</span>
-          <span className="block truncate text-base font-medium text-navy">{value}</span>
+          <span className="block text-[15px] font-medium text-navy sm:truncate sm:text-base">{value}</span>
         </span>
         <ArrowUpRight
           width={18}

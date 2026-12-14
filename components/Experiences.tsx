@@ -37,9 +37,9 @@ export default function Experiences() {
 
 function ExperienceCard({ exp, tone }: { exp: Experience; tone: (typeof tones)[Tone] }) {
   return (
-    <article className="group grid overflow-hidden rounded-[28px] border border-line bg-canvas transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] md:grid-cols-[minmax(0,360px)_1fr]">
+    <article className="group grid overflow-hidden rounded-[28px] border border-line bg-canvas transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] lg:grid-cols-[minmax(0,360px)_1fr]">
       {/* Visuel : bâtiment et logo */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-navy md:aspect-auto md:min-h-[340px]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-navy sm:aspect-[16/8] lg:aspect-auto lg:min-h-[340px]">
         <span aria-hidden className={`absolute inset-x-0 top-0 z-10 h-1.5 ${tone.bg}`} />
         {exp.image ? (
           <>
@@ -61,7 +61,7 @@ function ExperienceCard({ exp, tone }: { exp: Experience; tone: (typeof tones)[T
           </>
         ) : (
           // Visuel par défaut tant qu'aucune photo n'est fournie (champ `image` dans lib/data.ts)
-          <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-navy to-navy-2 px-6 text-center">
+          <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-navy to-navy-2 px-6 pb-16 text-center lg:pb-0">
             <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/40 blur-[70px]" />
             <div className="relative">
               <p className="font-serif text-4xl font-semibold italic text-white">{exp.company}</p>

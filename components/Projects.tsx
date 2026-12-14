@@ -256,12 +256,12 @@ function ProjectCard({ project: p }: { project: GitProject }) {
           ))}
         </dl>
 
-        <div className="mt-auto flex items-center gap-5 pt-7 text-sm font-medium">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-7 text-sm font-medium">
           <a
             href={p.repo}
             target="_blank"
             rel="noreferrer"
-            className="relative z-20 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-white transition-colors duration-300 hover:bg-accent"
+            className="relative z-20 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-navy px-5 py-2.5 text-white transition-colors duration-300 hover:bg-accent"
           >
             <Github width={15} height={15} /> Voir le dépôt
           </a>
@@ -270,7 +270,7 @@ function ProjectCard({ project: p }: { project: GitProject }) {
               href={p.demo}
               target="_blank"
               rel="noreferrer"
-              className="relative z-20 inline-flex items-center gap-1.5 text-navy underline-offset-4 hover:underline"
+              className="relative z-20 inline-flex items-center gap-1.5 whitespace-nowrap text-navy underline-offset-4 hover:underline"
             >
               Voir la démo <ArrowUpRight width={14} height={14} />
             </a>

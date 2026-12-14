@@ -192,7 +192,7 @@ function Outro() {
         <Clock timeZone={profile.timeZone} />
       </p>
       <p className="mt-6 text-center font-serif text-3xl font-semibold leading-tight text-ink">
-        La prochaine page, <Em>on l&rsquo;écrit ensemble ?</Em>
+        La prochaine page, <Em>on l&rsquo;écrit ensemble&nbsp;?</Em>
       </p>
       <div className="mt-8 flex justify-center">
         <a
@@ -232,7 +232,7 @@ function Route({ progress }: { progress: MotionValue<number> }) {
                   on ? "border-accent bg-accent" : "border-ink-3/50 bg-canvas"
                 }`}
               />
-              <div className="absolute left-0 top-4 -translate-x-1/2 whitespace-nowrap text-center">
+              <div className={`absolute left-0 top-4 whitespace-nowrap ${stopPos[id] === 0 ? "-translate-x-[5px] text-left" : "-translate-x-1/2 text-center"}`}>
                 <p
                   className={`text-[11px] font-semibold uppercase tracking-[0.24em] transition-colors duration-500 ${
                     on ? "text-navy" : "text-ink-3"
@@ -269,9 +269,10 @@ function Frame({
 }) {
   const imgX = useTransform(progress, [0, 1], ["6%", "-6%"]);
   const tilt = TILTS[index % TILTS.length];
-  const base = "relative h-[58vh] max-h-[640px] min-h-[380px] aspect-[720/1020] shrink-0 overflow-hidden rounded-[20px]";
+  const base =
+    "relative aspect-[720/1020] w-[78vw] max-w-[340px] shrink-0 overflow-hidden rounded-[20px] lg:h-[58vh] lg:max-h-[640px] lg:min-h-[380px] lg:w-auto lg:max-w-none";
 
-  if (item.kind === "postcard") return <Postcard item={item} tilt={tilt} className={base} />;
+  if (item.kind === "postcard") return <Postcard item={item} tilt={tilt} className={`${base} max-lg:aspect-[720/1140]`} />;
 
   return (
     <motion.figure
@@ -312,13 +313,13 @@ function Postcard({ item, tilt, className }: { item: GalleryItem; tilt: number; 
       whileHover={{ rotate: 0, y: -10 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={spring}
-      className={`${className} flex flex-col justify-between border border-line bg-surface p-8 shadow-[var(--shadow-lift)]`}
+      className={`${className} flex flex-col justify-between border border-line bg-surface p-6 shadow-[var(--shadow-lift)] sm:p-8`}
     >
       <div className="flex items-start justify-between gap-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink-3">Carte postale</p>
         {/* Timbre à bords dentelés */}
         <div
-          className="grid h-[84px] w-[70px] shrink-0 rotate-3 place-items-center bg-terra p-[5px] shadow-sm"
+          className="grid h-[68px] w-[56px] shrink-0 rotate-3 sm:h-[84px] sm:w-[70px] place-items-center bg-terra p-[5px] shadow-sm"
           style={{ outline: "4px dotted var(--color-surface)", outlineOffset: "-2px" }}
         >
           <div className="grid h-full w-full place-items-center border border-white/60 text-center text-white">
@@ -328,9 +329,9 @@ function Postcard({ item, tilt, className }: { item: GalleryItem; tilt: number; 
         </div>
       </div>
       <div>
-        <h3 className="font-serif text-6xl font-semibold italic text-navy">{s.name}</h3>
+        <h3 className="font-serif text-5xl font-semibold italic text-navy sm:text-6xl">{s.name}</h3>
         <p className="mt-1 text-sm text-ink-3">{item.place}</p>
-        <p className="mt-6 font-serif text-xl leading-snug text-ink-2">{item.text}</p>
+        <p className="mt-4 font-serif text-[17px] leading-snug text-ink-2 sm:mt-6 sm:text-xl">{item.text}</p>
       </div>
       <div className="relative flex items-center justify-between border-t border-dashed border-line pt-4 text-[11px] tabular-nums text-ink-3">
         <span>{s.coords}</span>
